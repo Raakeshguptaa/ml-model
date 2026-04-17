@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: hospital-forecast-api
+    env: python
+    plan: free
+    runtime: python-3.11
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "true"
